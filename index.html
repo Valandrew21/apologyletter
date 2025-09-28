@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A heartfelt apology letter with beautiful design and smooth animations." />
+  <title>My Apology 💔</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating hearts background container -->
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <main class="container" role="main" aria-label="Apology Letter">
+    <div class="heart heart-top" aria-hidden="true">💔</div>
+    <h1>My Apology</h1>
+
+    <section class="message" aria-live="polite">
+      <p>I'm sorry for everything that I did, sorry for everything.</p>
+      <p>I know everything that I did to you was so wrong.</p>
+      <p>This apology letter is for you — and thank you for everything that you did for me.</p>
+      <p>You treated me better than I ever thought possible.</p>
+      <p>But sorry, hindi pa talaga ako ready.</p>
+      <p>So please stop calling me “baby” because it’s so uncomfortable.</p>
+      <p>I know we can be friends and hanggang kaibigan nalang muna talaga ang kaya ko.</p>
+      <p>Sorry talaga, sana maintindihan mo. ❤️</p>
+    </section>
+
+    <div class="heart heart-bottom" aria-hidden="true">❤️</div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const paragraphs = document.querySelectorAll('.message p');
+      paragraphs.forEach((p, i) => {
+        setTimeout(() => p.classList.add('visible'), i * 900);
+      });
+    });
+
+    // Floating hearts generator
+    const floatingHearts = document.querySelector('.floating-hearts');
+    const heartEmoji = ['💖', '💕', '💓', '💗', '💘', '💝'];
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.textContent = heartEmoji[Math.floor(Math.random() * heartEmoji.length)];
+
+      // random position & size
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+      heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+
+      floatingHearts.appendChild(heart);
+
+      // Remove after animation to prevent DOM bloat
+      heart.addEventListener('animationend', () => {
+        heart.remove();
+      });
+    }
+
+    // Generate hearts continuously
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
